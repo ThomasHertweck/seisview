@@ -15,6 +15,9 @@ This little program is not meant to replace graphics workstations and commercial
 * Data can be loaded in user-defined ways, independent on the sort order of the data on disk.
 * GUI allows users to interactively change clips, axis labels, axis ticks, colormaps, and many more parameters.
 * Tries to be OS-independent, i.e., should work on Linux, Windows, etc.
+* Display-only gain and filter options.
+* Amplitude spectra using user-defined windows.
+* Commandline options to preload and index a data set.
 
 ## Getting Started
 
@@ -22,7 +25,7 @@ This little program is not meant to replace graphics workstations and commercial
 
 Required: matplotlib, numpy, seisio, tabulate, tkinter-tooltip, tkinter-icons[bootstrap]
 
-The **seisio** packages requires: numba, numpy, pandas, tabulate
+The **seisio** packages requires: decorator, numba, numpy, pandas, tabulate
 
 ### Installation
 
@@ -38,7 +41,7 @@ Afterwards, simply call
 $> seisview
 ```
 
-at the commandline. You can use option `-v` to obtain additional logging information or `-vv` to put all modules that use the standard logging facility into debug mode, including **seisview** itself.
+at the commandline. You can use option `-v` to obtain additional logging information or `-vv` to put all modules that use the standard logging facility into debug mode, including **seisview** itself. There are commandline options to preload and index a data set. Use option `--help` to display all available options.
 
 *Install directly from gitlab:*
 
@@ -73,7 +76,15 @@ Here is a screenshot of the GUI with some explanations:
 
 </p>
 
-Note that, due to the nature of how matplotlib works, creating wiggle displays of seismic data (basically, lots of line plots) is slower than creating a variable-density plot (in principle a single imshow function call); **seisview** uses some tricks to speed up the wiggle displays but in particular for gathers with many traces, you may have to wait a few moments. Creating the seismic lookup index might also take some time, dependent on how large your input data set is and how fast your hardware. **seisio** usually is pretty fast reading data from local disk but keep in mind that possibly many trace headers have to be read in order to create the lookup index. The GUI will respond during this time as the indexing is handled as a separate CPU thread.
+The following screenshot shows the amplitude spectrum display corresponding to the selected data analysis window:
+
+<p align="center">
+
+![seisview spectrum](https://gitlab.kit.edu/thomas.hertweck/seisview/-/raw/main/img/seisview_spec.jpg)
+
+</p>
+
+Creating the seismic lookup index might take some time, dependent on how large your input data set is and how fast your hardware. **seisio** usually is pretty fast reading data from local disk but keep in mind that possibly many trace headers have to be read in order to create the lookup index. The GUI will respond during this time as the indexing is handled as a separate CPU thread.
 
 The entry fields (like the ensemble trace header keys, the percentile clip or the colormap selection) are writable, i.e., a user can enter his own ensemble sort order or any standard matplotlib colormap. Once the lookup index has been created, a list of ensembles will be presented in the selection box at the top of the GUI. Again, the user can type in numbers directly to narrow down the search, the combobox is filtered automatically as the user enters numbers.
 
@@ -98,7 +109,7 @@ Dr. Thomas Hertweck, geophysics@email.de
 
 If you use the **seisview** package and you find it useful, getting some feedback would be very much appreciated. If you would like to cite this package, please use, for instance:
 ```
-Hertweck, T. (2026). seisview: A Python GUI for interactive visualization of seismic data. Version 0.1. url: https://gitlab.kit.edu/thomas.hertweck/seisview/ (visited on 07/01/2026).
+Hertweck, T. (2026). seisview: A Python GUI for interactive visualization of seismic data. Version 0.3. url: https://gitlab.kit.edu/thomas.hertweck/seisview/ (visited on 28/12/2026).
 ```
 Adjust year, version and last visited date as required. Here's a BibTeX entry:
 ```
@@ -107,8 +118,8 @@ Adjust year, version and last visited date as required. Here's a BibTeX entry:
   year    = {2026},
   title   = {seisview: A {P}ython {GUI} for interactive visualization of seismic data},
   url     = {https://gitlab.kit.edu/thomas.hertweck/seisview/},
-  urldate = {2026-07-02},
-  version = {0.1.0}
+  urldate = {2026-12-28},
+  version = {0.3.0}
 }
 ```
 ## License
